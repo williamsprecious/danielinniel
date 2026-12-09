@@ -12,7 +12,7 @@ const Services = () => {
   return (
     <section
       id="services-section"
-      className="row-container py-20 space-y-12 md:py-24 lg:to-60% 2xl:py-32 2xl:to-50% md:space-y-16 lg:space-y-20 2xl:space-y-24"
+      className="padded-container py-20 space-y-12 md:py-24 lg:to-60% 2xl:py-32 2xl:to-50% md:space-y-16 lg:space-y-20 2xl:space-y-24"
     >
       <ServicesHeading />
 

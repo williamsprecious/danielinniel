@@ -29,10 +29,10 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth <= 640)
-        setFaceWidth(220); // Mobile
+        setFaceWidth(200); // Mobile
       else if (window.innerWidth <= 1024)
         setFaceWidth(280); // Tablet
-      else setFaceWidth(350); // Desktop
+      else setFaceWidth(320); // Desktop
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -115,7 +115,7 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
   if (faceCount === 0) return null;
 
   return (
-    <div className="relative h-[360px] w-full overflow-hidden sm:h-[450px] md:h-[550px] 2xl:h-[600px]">
+    <div className="relative h-[300px] w-full overflow-hidden sm:h-[450px] md:h-[550px] 2xl:h-[600px]">
       <div
         className="absolute top-0 left-0 h-full w-[48px] z-10"
         style={{

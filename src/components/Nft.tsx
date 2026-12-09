@@ -46,7 +46,7 @@ const OptimizedHeadingImage = ({
   const shouldRenderMainImage = !useFallbackPermanently;
 
   return (
-    <div className="relative h-[70px] md:h-[90px] 2xl:h-[120px] flex items-center justify-center">
+    <div className="relative h-[64px] md:h-[90px] 2xl:h-[120px] flex items-center justify-center">
       {/* Fallback image - ALWAYS shown when fallback exists and main image hasn't loaded or errored */}
       {fallbackSrc && showFallback && (
         <Image

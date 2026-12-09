@@ -11,7 +11,7 @@ import "../globals.css";
 const headingFont = Barlow_Condensed({
   subsets: ["latin"],
   variable: "--font-site-heading",
-  weight: ["600"],
+  weight: ["400", "500", "600"],
 });
 
 const inter = Inter({

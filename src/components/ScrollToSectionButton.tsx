@@ -22,7 +22,7 @@ const ScrollToSectionButton = ({
       variant="ghost"
       onClick={scrollToSection}
     >
-      <ChevronsDown className="size-7" />
+      <ChevronsDown className="size-10 2xl:size-12" />
     </Button>
   );
 };

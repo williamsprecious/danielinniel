@@ -5,7 +5,7 @@ const NotFoundView = () => {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-6 py-20 text-center">
       <div className="flex w-full max-w-xl flex-col items-center gap-6">
-        <p className="font-heading text-[140px] leading-none tracking-wider sm:text-[180px] md:text-[220px] lg:text-[260px]">
+        <p className="font-heading font-semibold text-[140px] leading-none tracking-wider sm:text-[180px] md:text-[220px] lg:text-[260px]">
           404
         </p>
 

@@ -22,7 +22,7 @@ const FeaturedWorks = ({ works }: { works: FEATURE_QUERY_RESULT }) => {
   return (
     <section
       id="works"
-      className="pt-20 pb-36 space-y-16 overflow-x-hidden bg-radial from-[#18202E] from-0% via-20% via-[#18202E]/65 to-black to-95% md:via-[#18202E]/65 md:py-28 lg:to-65% 2xl:via-[#18202E]/65 2xl:via-20% 2xl:to-85% 2xl:space-y-24 2xl:py-36"
+      className="pt-20 pb-36 space-y-12 overflow-x-hidden bg-radial from-[#18202E] from-0% via-20% via-[#18202E]/65 to-black to-95% md:via-[#18202E]/65 md:py-28 lg:to-65% 2xl:via-[#18202E]/65 2xl:via-20% 2xl:to-85% 2xl:space-y-24 2xl:py-36"
     >
       <HeaderText title="Featured Works" />
 

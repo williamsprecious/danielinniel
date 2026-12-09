@@ -31,7 +31,7 @@ const AboutPage = () => {
 
   return (
     <section className="min-h-screen pt-40 pb-36 md:pt-44 md:pb-40 2xl:pt-56 2xl:pb-48 overflow-hidden">
-      <div className="row-container flex flex-col-reverse gap-10 md:flex-row 2xl:gap-16">
+      <div className="padded-container flex flex-col-reverse gap-10 md:flex-row 2xl:gap-16">
         <motion.div
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}

@@ -140,7 +140,11 @@ const ProductDetailView = ({ product }: ProductDetailViewProps) => {
       slug: product.slug,
       title: product.title,
       variantTitle: activeVariant
-        ? formatVariantLabel(product.options, activeVariant.optionValues, activeVariant.title)
+        ? formatVariantLabel(
+            product.options,
+            activeVariant.optionValues,
+            activeVariant.title,
+          )
         : null,
       type: product.type,
       image: firstImage,
@@ -209,7 +213,7 @@ const ProductDetailView = ({ product }: ProductDetailViewProps) => {
                 </div>
               )}
 
-              <h1 className="max-[360px]:text-4xl font-heading text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl">
+              <h1 className="max-[360px]:text-4xl font-heading font-semibold text-5xl md:text-6xl lg:text-7xl 2xl:text-8xl">
                 {product.title}
               </h1>
 

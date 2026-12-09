@@ -11,7 +11,7 @@ const CoverArtPage = () => {
   const isMobile = useIsMobile();
 
   return (
-    <section className="row-container pt-40 pb-36 space-y-12 md:space-y-16 md:pt-44 md:pb-40 lg:space-y-20 2xl:pt-52 2xl:space-y-24 2xl:pb-48">
+    <section className="padded-container pt-40 pb-36 space-y-12 md:space-y-16 md:pt-44 md:pb-40 lg:space-y-20 2xl:pt-52 2xl:space-y-24 2xl:pb-48">
       <div className="max-w-2xl mx-auto space-y-6 min-[580px]:px-7 md:px-3 lg:px-0 2xl:max-w-3xl 2xl:space-y-7">
         <HeaderText title="Choose Your Grade!" />
         <motion.p
@@ -31,7 +31,7 @@ const CoverArtPage = () => {
             delay: 0.25,
           }}
           viewport={{ amount: 0.3, once: true }}
-          className="mx-auto max-w-xl text-center text-base font-light leading-relaxed text-foreground/75 sm:text-lg md:text-xl"
+          className="mx-auto max-w-xl text-center text-base font-light text-foreground/75 sm:text-lg md:text-xl"
         >
           Choose Essential for a focused illustration, or Advanced for greater
           detail and richer motion.

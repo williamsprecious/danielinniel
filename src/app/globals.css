@@ -12,6 +12,7 @@
   --breakpoint-3xs: 16rem;
   --breakpoint-2xs: 18rem;
   --breakpoint-xs: 20rem;
+  --breakpoint-mobile-lg: 23.75rem;
   --breakpoint-md-lg: 56rem;
   --breakpoint-lg-xl: 72rem;
 
@@ -107,6 +108,9 @@
 @layer components {
   .row-container {
     @apply max-w-[1900px] w-full mx-auto px-5 md:px-10 2xl:px-20;
+  }
+  .padded-container {
+    @apply max-w-[1900px] w-full mx-auto px-5 mobile-lg:px-10 2xl:px-20;
   }
 }
 
