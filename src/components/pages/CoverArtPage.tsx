@@ -6,9 +6,26 @@ import HeaderText from "@/components/HeaderText";
 import essential from "../../../public/essential.webp";
 import advanced from "../../../public/advanced.webp";
 import CoverCard from "@/components/CoverCard";
+import PromoCountdown, { useCountdown } from "@/components/PromoCountdown";
+
+// Update promo pricing and deadline here, or set `enabled: false` to disable.
+const COVER_ART_PROMO = {
+  enabled: true,
+  label: "Limited time offer",
+  endsAt: "2026-12-31T23:59:59+01:00",
+  prices: {
+    essential: { original: "500+", discounted: "350+" },
+    advanced: { original: "1000+", discounted: "650+" },
+  },
+} as const;
 
 const CoverArtPage = () => {
   const isMobile = useIsMobile();
+  const countdown = useCountdown(
+    COVER_ART_PROMO.endsAt,
+    COVER_ART_PROMO.enabled,
+  );
+  const isPromoActive = COVER_ART_PROMO.enabled && !countdown.isExpired;
 
   return (
     <section className="padded-container pt-40 pb-36 space-y-12 md:space-y-16 md:pt-44 md:pb-40 lg:space-y-20 2xl:pt-52 2xl:space-y-24 2xl:pb-48">
@@ -36,12 +53,25 @@ const CoverArtPage = () => {
           Choose Essential for a focused illustration, or Advanced for greater
           detail and richer motion.
         </motion.p>
+        {COVER_ART_PROMO.enabled && (
+          <PromoCountdown countdown={countdown} label={COVER_ART_PROMO.label} />
+        )}
       </div>
 
       <div className="max-w-4xl mx-auto grid gap-10 grid-cols-1 justify-items-center md:grid-cols-2 md:gap-7 lg:gap-12 2xl:max-w-6xl">
         <CoverCard
           text="Essential"
-          priceTag="500+"
+          priceTag={
+            isPromoActive
+              ? COVER_ART_PROMO.prices.essential.discounted
+              : COVER_ART_PROMO.prices.essential.original
+          }
+          originalPrice={
+            isPromoActive
+              ? COVER_ART_PROMO.prices.essential.original
+              : undefined
+          }
+          priceLabel={isPromoActive ? "Limited rate" : "Starting at"}
           href="/cover-art/essential"
           viewDelay={isMobile ? 0.5 : 0.2}
           src={essential}
@@ -55,7 +85,15 @@ const CoverArtPage = () => {
         />
         <CoverCard
           text="Advanced"
-          priceTag="1000+"
+          priceTag={
+            isPromoActive
+              ? COVER_ART_PROMO.prices.advanced.discounted
+              : COVER_ART_PROMO.prices.advanced.original
+          }
+          originalPrice={
+            isPromoActive ? COVER_ART_PROMO.prices.advanced.original : undefined
+          }
+          priceLabel={isPromoActive ? "Limited rate" : "Starting at"}
           href="/cover-art/advanced"
           viewDelay={isMobile ? 0.3 : 0.4}
           src={advanced}

@@ -53,7 +53,7 @@ const AboutPage = () => {
           />
         </motion.div>
 
-        <div className="md:flex-1 flex flex-col gap-y-6 2xl:gap-y-12">
+        <div className="md:flex-1 flex flex-col gap-y-6 lg:gap-y-8 2xl:gap-y-12">
           <HeaderText title="Biography" textType="h1" delay={0.1} />
 
           <motion.div

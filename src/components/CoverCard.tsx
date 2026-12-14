@@ -6,15 +6,21 @@ import { CometCard } from "./ui/comet-card";
 interface CoverCardProps {
   text: string;
   priceTag: string;
+  originalPrice?: string;
+  priceLabel?: string;
   href?: string;
   src: StaticImageData;
   viewDelay?: number;
   features?: string[];
 }
 
+const formatPrice = (value: string) => value.replace(/\+$/, "");
+
 const CoverCard = ({
   href = "/",
   priceTag,
+  originalPrice,
+  priceLabel = "Starting at",
   src,
   text,
   viewDelay = 0.6,
@@ -46,11 +52,19 @@ const CoverCard = ({
             </h3>
             <div className="shrink-0 text-right">
               <span className="block text-xs text-foreground/60">
-                Starting at
+                {priceLabel}
               </span>
-              <span className="mt-1 block text-xl font-medium tabular-nums 2xl:text-2xl">
-                ${priceTag.replace(/\+$/, "")}
-              </span>
+              <div className="mt-1 flex items-baseline justify-end gap-2 tabular-nums">
+                {originalPrice && (
+                  <span className="text-sm text-foreground/40 line-through 2xl:text-base">
+                    <span className="sr-only">Original price </span>$
+                    {formatPrice(originalPrice)}
+                  </span>
+                )}
+                <span className="text-xl font-medium 2xl:text-2xl">
+                  ${formatPrice(priceTag)}
+                </span>
+              </div>
             </div>
           </div>
 
